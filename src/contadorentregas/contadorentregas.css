@@ -40,10 +40,3 @@
   margin: 0;
   line-height: 1.4;
 }
-
-/* Responsivo para celular */
-@media (max-width: 700px) {
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
-}

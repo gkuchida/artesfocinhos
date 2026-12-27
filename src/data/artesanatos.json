@@ -1,16 +1,40 @@
 [
-    {
-    "id": "embalagem",
-    "nome": "Embalagem de Tricoline",
-    "descricao": "Saquinho em tricoline, ideal para embalagem de presente ou organização. Temos alguns tamanhos a pronta entrega e também fazemos sob encomenda.",
-    "tecidos": [
-      "Tricoline"
-    ],
-    "imagensPopup": [
-      "/public/images/Saquinho_FTE.PNG"
-    ]
-    },
-   {
+  {
+  "id": "almofada",
+  "nome": "Almofadas decorativas",
+  "descricao": "Almofadas decorativas cheias de charme para deixar a sala mais acolhedora. Capa em Oxford com fechamento em zíper e enchimento em espuma. Temos opções a pronta entrega e também fazemos sob encomenda/personalizadas com sua foto, arte ou tema que desejar.",
+  "tecidos": [
+    "Oxford",
+    "Enchimento em espuma"
+  ],
+  "imagensPopup": [
+    "/public/images/almofada_caogato.PNG",
+    "/public/images/almofada_caes.png"
+  ]
+  },
+  {
+  "id": "quadro",
+  "nome": "Quadro em Azulejo",
+  "descricao": "Azulejos decorativos personalizados com a arte que você desejar: fotos, desenhos, frases e muito mais! <br/>Podem ser utilizados pendurados na parede ou apoiados em um suporte. Temos alguns modelos à pronta entrega e também fazemos personalizados, do jeitinho que você imaginar!<br/>Prazo para personalizados: solicitamos o mínimo de 1 semana para a produção.",
+  "tecidos": [
+  ],
+  "imagensPopup": [
+    "/public/images/quadro_dogs.png",
+    "/public/images/quadro_sFco.png"
+  ]
+  },
+  {
+  "id": "embalagem",
+  "nome": "Embalagem de Tricoline",
+  "descricao": "Saquinho em tricoline, ideal para embalagem de presente ou organização. Temos alguns tamanhos a pronta entrega e também fazemos sob encomenda.",
+  "tecidos": [
+    "Tricoline"
+  ],
+  "imagensPopup": [
+    "/public/images/Saquinho_FTE.PNG"
+  ]
+  },
+  {
     "id": "panoprato",
     "nome": "Pano de Prato",
     "descricao": "Do clássico ao estampado: panos de prato pé de galinha com bainha em tricoline, prontos para o dia a dia ou decorados sob encomenda.",

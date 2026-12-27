@@ -59,8 +59,8 @@ export default function SobrePage() {
         <section className="sobre-card sobre-card-cta">
           <h2 className="sobre-section-title">Não paramos por aqui</h2>
           <p className="sobre-text">
-            Tem algum produto em mente que não encontrou no site? Fale conosco
-            para vermos a possibilidade de atender o seu pedido!
+            Tem algum produto em mente que não encontrou no site? <br/>
+            Fale conosco para vermos a possibilidade de atender o seu pedido!
           </p>
           <a
             href={linkWhatsApp}

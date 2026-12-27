@@ -17,7 +17,6 @@ const FOTOS_CARD = {
   vestidoombro: '/images/Vestido_sm_ombro.jpeg',
 };
 
-// Troque pelos caminhos das 2 fotos ilustrativas que você preferir
 const FOTOS_PRONTA_ENTREGA = [
   '/images/Basica.jpeg',
   '/images/Vestido_Babadinho.jpeg',
@@ -26,19 +25,21 @@ const FOTOS_PRONTA_ENTREGA = [
 export default function ModaPetPage({ onSelecionarProduto }) {
   const [produtoPopup, setProdutoPopup] = useState(null);
   const [prontaPopup, setProntaPopup] = useState(false);
+  const [medidasPopup, setMedidasPopup] = useState(false);
   const [mostrarTopo, setMostrarTopo] = useState(false);
 
   useEffect(() => {
-    if (!produtoPopup && !prontaPopup) return;
+    if (!produtoPopup && !prontaPopup && !medidasPopup) return;
     const onKey = (e) => {
       if (e.key === 'Escape') {
         setProdutoPopup(null);
         setProntaPopup(false);
+        setMedidasPopup(false);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [produtoPopup, prontaPopup]);
+  }, [produtoPopup, prontaPopup, medidasPopup]);
 
   useEffect(() => {
     const aoRolar = () => {
@@ -55,19 +56,40 @@ export default function ModaPetPage({ onSelecionarProduto }) {
 
   const abrirPopup = (produto) => {
     setProntaPopup(false);
+    setMedidasPopup(false);
     setProdutoPopup(produto);
     onSelecionarProduto?.(produto);
   };
 
   const abrirPopupPronta = () => {
     setProdutoPopup(null);
+    setMedidasPopup(false);
     setProntaPopup(true);
+  };
+
+  const abrirPopupMedidas = () => {
+    setProdutoPopup(null);
+    setProntaPopup(false);
+    setMedidasPopup(true);
   };
 
   return (
     <main className="modapet-container">
       <div className="modapet-content">
         <div className="modapet-header-row">
+          <button
+            type="button"
+            className="modapet-medidas-badge"
+            onClick={abrirPopupMedidas}
+            aria-haspopup="dialog"
+            aria-expanded={medidasPopup}
+          >
+            <span className="modapet-medidas-icon" aria-hidden="true">
+              📏
+            </span>
+            <span>Como medir o pet</span>
+          </button>
+
           <h1 className="modapet-title">Moda Pet - Catálogo</h1>
 
           <button
@@ -114,6 +136,44 @@ export default function ModaPetPage({ onSelecionarProduto }) {
             );
           })}
         </section>
+
+        {/* Popup de Como medir o pet */}
+        {medidasPopup && (
+          <div
+            className="modapet-modal-overlay"
+            onClick={() => setMedidasPopup(false)}
+            role="presentation"
+          >
+            <div
+              className="modapet-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="modapet-medidas-titulo"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="modapet-modal-fechar"
+                onClick={() => setMedidasPopup(false)}
+                aria-label="Fechar popup"
+              >
+                &times;
+              </button>
+
+              <h2 id="modapet-medidas-titulo" className="modapet-modal-titulo">
+                Como medir o pet
+              </h2>
+
+              <div className="modapet-modal-img-box">
+                <img
+                  src="/public/images/medirpet.jpg"
+                  alt="Como medir o pet"
+                  className="modapet-modal-img modapet-medidas-img"
+                />
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Popup de produto do catálogo */}
         {produtoPopup && (
@@ -221,7 +281,7 @@ export default function ModaPetPage({ onSelecionarProduto }) {
                 ))}
               </div>
               <p className="modapet-modal-legenda">
-                * Imagens meramente ilustrativas.
+                - Imagens meramente ilustrativas.
               </p>
 
               <h2 id="modapet-pronta-titulo" className="modapet-modal-titulo">
@@ -242,7 +302,7 @@ export default function ModaPetPage({ onSelecionarProduto }) {
                 rel="noopener noreferrer"
                 className="modapet-whats-link"
               >
-                Ver opções pelo WhatsApp
+                Pedir pelo WhatsApp
               </a>
             </div>
           </div>

@@ -133,10 +133,3 @@
   font-size: 0.82rem;
   color: #7a736b;
 }
-
-@media (max-width: 768px) {
-  .avaliacoes-section {
-    margin: 2.5rem 1rem;
-    padding: 2rem 1.25rem;
-  }
-}

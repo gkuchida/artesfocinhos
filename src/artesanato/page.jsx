@@ -8,7 +8,9 @@ const FOTOS_CARD = {
   'puxasacofrontal': '/public/images/PuxaSacoFrontal.png',
   'portaprendedorbraco': '/public/images/Porta prendedor_Braço.png',
   'portaprendedorpescoco': '/public/images/porta_pecoco.PNG',
-  'embalagem': '/public/images/saquinho_IA.jpeg'  
+  'embalagem': '/public/images/saquinho_IA.jpeg' ,
+  'almofada': '/public/images/almofadas.webp' ,
+  'quadro': '/public/images/quadros_sala.png'
 };
 
 export default function Artesanatos({ onSelecionarProduto }) {

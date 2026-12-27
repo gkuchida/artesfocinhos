@@ -5,7 +5,7 @@ const MODELOS = [
   {
     id: 'algodao-tradicional',
     titulo: 'Camiseta Fio 30.1 Algodão Penteado',
-    imagem: '/public/images/desenho.WEBP',
+    imagem: '/images/desenho.WEBP',
     tecido: '100% Algodão Fio 30.1 Penteado',
     resumo:
       'Fibra natural macia, respirável e com toque encorpado. Ideal para o dia a dia e para quem prefere caimento clássico sem brilho.',
@@ -14,7 +14,7 @@ const MODELOS = [
   {
     id: 'poliester-tradicional',
     titulo: 'Camiseta Poliéster',
-    imagem: '/public/images/festiva2.WEBP',
+    imagem: '/images/festiva2.WEBP',
     tecido: 'Poliéster',
     resumo:
       'Tecido sintético leve, de secagem rápida e que amassa pouco. Mantém a estrutura por mais tempo após várias lavagens.',
@@ -23,7 +23,7 @@ const MODELOS = [
   {
     id: 'babylook-algodao',
     titulo: 'Baby look Fio 30.1 Algodão Penteado',
-    imagem: '/public/images/maepet.png',
+    imagem: '/images/maepet.png',
     tecido: '100% Algodão Fio 30.1 Penteado',
     resumo:
       'Mesmo conforto e respirabilidade do algodão penteado, porém com modelagem acinturada e mangas mais curtas.',
@@ -32,7 +32,7 @@ const MODELOS = [
   {
     id: 'babylook-poliester',
     titulo: 'Baby look Poliéster',
-    imagem: '/public/images/desenho2.WEBP',
+    imagem: '/images/desenho2.WEBP',
     tecido: 'Poliéster',
     resumo:
       'Modelagem feminina leve e resistente ao encolhimento, com ótima retenção de cor e secagem rápida.',
@@ -41,7 +41,7 @@ const MODELOS = [
   {
     id: 'esporte',
     titulo: 'Camiseta Dry Fit',
-    imagem: '/public/images/esporte.WEBP',
+    imagem: '/images/esporte.WEBP',
     tecido: 'Malha esportiva (poliéster tecnológico)',
     resumo:
       'Pensada para transpiração e mobilidade, com trama leve que ajuda a dissipar o calor durante atividades.',
@@ -52,6 +52,11 @@ const MODELOS = [
 export default function CamisetasProntasPage() {
   const [selecionadoId, setSelecionadoId] = useState(null);
   const [modalAberto, setModalAberto] = useState(false);
+  const [medidasAberto, setMedidasAberto] = useState(false);
+  const [mostrarTopo, setMostrarTopo] = useState(false);
+  const [isCompacto, setIsCompacto] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 900 : false
+  );
 
   const modeloSelecionado =
     MODELOS.find((item) => item.id === selecionadoId) || null;
@@ -71,13 +76,46 @@ export default function CamisetasProntasPage() {
     setSelecionadoId((atual) => (atual === id ? null : id));
   };
 
-  // Fecha o popup com a tecla Esc e trava a rolagem do fundo enquanto aberto
+  const voltarAoTopo = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setModalAberto(false);
+    const atualizarTamanho = () => {
+      setIsCompacto(window.innerWidth <= 900);
     };
 
-    if (modalAberto) {
+    window.addEventListener('resize', atualizarTamanho, { passive: true });
+    atualizarTamanho();
+
+    return () => window.removeEventListener('resize', atualizarTamanho);
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setMostrarTopo(window.scrollY > 300);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Fecha os popups com a tecla Esc e trava a rolagem do fundo enquanto aberto
+  useEffect(() => {
+    const tecidoEmPopup = isCompacto && Boolean(modeloSelecionado);
+    const algumAberto = modalAberto || medidasAberto || tecidoEmPopup;
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setModalAberto(false);
+        setMedidasAberto(false);
+        setSelecionadoId(null);
+      }
+    };
+
+    if (algumAberto) {
       document.addEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'hidden';
     } else {
@@ -88,21 +126,38 @@ export default function CamisetasProntasPage() {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
-  }, [modalAberto]);
+  }, [modalAberto, medidasAberto, modeloSelecionado, isCompacto]);
 
   return (
     <main className="prontas-container">
       <div className="prontas-content">
         <div className="prontas-top-bar">
-          <h1 className="prontas-title">Camisetas Artes & Focinhos</h1>
+          <button
+            type="button"
+            className="prontas-medidas-badge"
+            onClick={() => {
+              setModalAberto(false);
+              setSelecionadoId(null);
+              setMedidasAberto(true);
+            }}
+            aria-haspopup="dialog"
+            aria-expanded={medidasAberto}
+          >
+            <span className="prontas-medidas-icon" aria-hidden="true">
+              📏
+            </span>
+            <span>Tabela de medidas</span>
+          </button>
+
+          <h1 className="prontas-title">Camisetas Artes &amp; Focinhos</h1>
         </div>
 
         <p className="prontas-subtitle">
-          Modelos tradicionais, baby look e dry fit a pronta entrega — ou personalizadas com a sua foto, 
-            arte ou frase.
-            Clique em um modelo para ver os detalhes do tecido.<br></br>
-            Para ver os modelos disponíveis a pronta entrega ou saber mais sobre personalização, 
-            chame no WhatsApp.
+          Modelos tradicionais, baby look e dry fit a pronta entrega — ou personalizadas com a sua foto,
+          arte ou frase.
+          Clique em um modelo para ver os detalhes do tecido.<br />
+          Para ver os modelos disponíveis a pronta entrega ou saber mais sobre personalização,
+          chame no WhatsApp.
         </p>
 
         <div className="prontas-cta-wrapper">
@@ -117,7 +172,11 @@ export default function CamisetasProntasPage() {
           <button
             type="button"
             className="prontas-personalizar-btn"
-            onClick={() => setModalAberto(true)}
+            onClick={() => {
+              setMedidasAberto(false);
+              setSelecionadoId(null);
+              setModalAberto(true);
+            }}
           >
             Quero Personalizar
           </button>
@@ -147,7 +206,8 @@ export default function CamisetasProntasPage() {
           })}
         </section>
 
-        {modeloSelecionado && (
+        {/* Desktop: bloco inline abaixo da grade */}
+        {modeloSelecionado && !isCompacto && (
           <aside className="prontas-tecido-box" aria-live="polite">
             <div className="prontas-tecido-header">
               <div>
@@ -173,7 +233,99 @@ export default function CamisetasProntasPage() {
             </p>
           </aside>
         )}
+
+        {/* Mobile / Tablet: popup (modal) do descritivo do tecido */}
+        {modeloSelecionado && isCompacto && (
+          <div
+            className="modal-overlay"
+            onClick={() => setSelecionadoId(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-tecido-titulo"
+          >
+            <div
+              className="modal-content prontas-tecido-modal"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="modal-close-btn"
+                onClick={() => setSelecionadoId(null)}
+                aria-label="Fechar explicação do tecido"
+              >
+                ✕
+              </button>
+
+              <span className="prontas-tecido-tag">
+                {modeloSelecionado.tecido}
+              </span>
+              <h2 id="modal-tecido-titulo" className="modal-title">
+                {modeloSelecionado.titulo}
+              </h2>
+
+              <div className="prontas-tecido-modal-body">
+                <img
+                  src={modeloSelecionado.imagem}
+                  alt={modeloSelecionado.titulo}
+                  className="prontas-tecido-modal-img"
+                />
+                <div>
+                  <p className="prontas-tecido-desc">{modeloSelecionado.resumo}</p>
+                  <p className="prontas-tecido-meta">
+                    <strong>Indicação:</strong> {modeloSelecionado.indicacao}
+                  </p>
+                </div>
+              </div>
+
+              <div className="modal-footer">
+                <a
+                  href={linkWhatsAppPronta}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="prontas-whatsapp-btn"
+                >
+                  Pedir este modelo no WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
+
+      {/* Popup (Modal) de Tabela de Medidas */}
+      {medidasAberto && (
+        <div
+          className="modal-overlay modal-overlay--top"
+          onClick={() => setMedidasAberto(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-medidas-titulo"
+        >
+          <div
+            className="modal-content modal-medidas"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="modal-close-btn"
+              onClick={() => setMedidasAberto(false)}
+              aria-label="Fechar popup"
+            >
+              ✕
+            </button>
+
+            <h2 id="modal-medidas-titulo" className="modal-title">
+              Tabela de Medidas
+            </h2>
+
+            <img
+              src="/images/medidascamisetas.jpg"
+              alt="Tabela de medidas das camisetas"
+              className="modal-medidas-img"
+            />
+          </div>
+        </div>
+      )}
 
       {/* Popup (Modal) de Personalização */}
       {modalAberto && (
@@ -207,12 +359,12 @@ export default function CamisetasProntasPage() {
             <div className="modal-body-grid">
               <div className="modal-images">
                 <img
-                  src="/public/images/arte.png"
+                  src="/images/arte.png"
                   alt="Exemplo de camiseta personalizada com estampa pet"
                   className="modal-img"
                 />
                 <img
-                  src="/public/images/foto.PNG"
+                  src="/images/foto.PNG"
                   alt="Detalhe de camiseta personalizada Artes & Focinhos"
                   className="modal-img"
                 />
@@ -223,9 +375,9 @@ export default function CamisetasProntasPage() {
                   <li>
                     <strong>Escolha o modelo, tecido e tamanho:</strong>
                     <ul>
-                      <li>Modelagem: Camiseta tradicional ou Baby look.</li>
-                      <li>Tecido: Poliéster ou 100% Algodão fio 30.1 penteado.</li>
-                      <li>Tamanho: Selecione a numeração desejada.</li>
+                      <li><strong>Modelagem:</strong> Camiseta tradicional ou Baby look.</li>
+                      <li><strong>Tecido:</strong> Poliéster, 100% Algodão fio 30.1 penteado ou Dry Fit.</li>
+                      <li><strong>Tamanho:</strong> Selecione a numeração desejada.</li>
                     </ul>
                   </li>
                   <li>
@@ -251,13 +403,25 @@ export default function CamisetasProntasPage() {
                     rel="noopener noreferrer"
                     className="prontas-whatsapp-btn"
                   >
-                    Chamar no WhatsApp para personalizar
+                    Pedir orçamento personalizado
                   </a>
                 </div>
               </div>
             </div>
           </div>
         </div>
+      )}
+
+      {mostrarTopo && (
+        <button
+          type="button"
+          className="voltar-topo"
+          onClick={voltarAoTopo}
+          aria-label="Voltar ao topo"
+          title="Voltar ao topo"
+        >
+          ↑
+        </button>
       )}
     </main>
   );

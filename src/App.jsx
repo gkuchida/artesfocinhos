@@ -29,7 +29,7 @@ function Home() {
     },
     {
       titulo: 'Moda Pet',
-      imagem: '/images/Matelasse_Jeans_Costas.PNG',
+      imagem: '/public/images/Capa_VF_P_IA.PNG',
       descricao:
         'De peças leves para o verão a casacos quentinhos para o inverno.',
       rota: '/modapet',
@@ -55,7 +55,7 @@ function Home() {
       <section className="hero-banner">
         <div className="hero-image-container">
           <img
-            src="/images/Matelasse_Jeans_Costas.PNG"
+            src="/public/images/logotipo site.webp"
             alt="Roupinha Pet"
             className="hero-img"
           />

@@ -17,16 +17,28 @@ const FOTOS_CARD = {
   vestidoombro: '/images/Vestido_sm_ombro.jpeg',
 };
 
+// Troque pelos caminhos das 2 fotos ilustrativas que você preferir
+const FOTOS_PRONTA_ENTREGA = [
+  '/images/Basica.jpeg',
+  '/images/Vestido_Babadinho.jpeg',
+];
+
 export default function ModaPetPage({ onSelecionarProduto }) {
   const [produtoPopup, setProdutoPopup] = useState(null);
+  const [prontaPopup, setProntaPopup] = useState(false);
   const [mostrarTopo, setMostrarTopo] = useState(false);
 
   useEffect(() => {
-    if (!produtoPopup) return;
-    const onKey = (e) => e.key === 'Escape' && setProdutoPopup(null);
+    if (!produtoPopup && !prontaPopup) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setProdutoPopup(null);
+        setProntaPopup(false);
+      }
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [produtoPopup]);
+  }, [produtoPopup, prontaPopup]);
 
   useEffect(() => {
     const aoRolar = () => {
@@ -42,14 +54,35 @@ export default function ModaPetPage({ onSelecionarProduto }) {
   };
 
   const abrirPopup = (produto) => {
+    setProntaPopup(false);
     setProdutoPopup(produto);
     onSelecionarProduto?.(produto);
+  };
+
+  const abrirPopupPronta = () => {
+    setProdutoPopup(null);
+    setProntaPopup(true);
   };
 
   return (
     <main className="modapet-container">
       <div className="modapet-content">
-        <h1 className="modapet-title">Moda Pet - Catálogo</h1>
+        <div className="modapet-header-row">
+          <h1 className="modapet-title">Moda Pet - Catálogo</h1>
+
+          <button
+            type="button"
+            className="modapet-pronta-badge"
+            onClick={abrirPopupPronta}
+            aria-haspopup="dialog"
+            aria-expanded={prontaPopup}
+          >
+            <span className="modapet-pronta-icon" aria-hidden="true">
+              ⚡
+            </span>
+            <span>Roupas Prontas (PP ao GG)</span>
+          </button>
+        </div>
 
         <section className="modapet-grid" aria-label="Catálogo Moda Pet">
           {produtosModaPet.map((produto) => {
@@ -82,6 +115,7 @@ export default function ModaPetPage({ onSelecionarProduto }) {
           })}
         </section>
 
+        {/* Popup de produto do catálogo */}
         {produtoPopup && (
           <div
             className="modapet-modal-overlay"
@@ -122,16 +156,21 @@ export default function ModaPetPage({ onSelecionarProduto }) {
 
               <p className="modapet-modal-descricao">{produtoPopup.descricao}</p>
 
-              {Array.isArray(produtoPopup.tecidos) && produtoPopup.tecidos.length > 0 && (
-                <div className="modapet-modal-tecidos">
-                  <strong>Tecidos:</strong>
-                  <ul className={produtoPopup.tecidos.length > 3 ? 'is-two-cols' : ''}>
-                    {produtoPopup.tecidos.map((tecido) => (
-                      <li key={tecido}>{tecido}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              {Array.isArray(produtoPopup.tecidos) &&
+                produtoPopup.tecidos.length > 0 && (
+                  <div className="modapet-modal-tecidos">
+                    <strong>Tecidos:</strong>
+                    <ul
+                      className={
+                        produtoPopup.tecidos.length > 3 ? 'is-two-cols' : ''
+                      }
+                    >
+                      {produtoPopup.tecidos.map((tecido) => (
+                        <li key={tecido}>{tecido}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
               <a
                 href={`https://wa.me/5541999218178?text=${encodeURIComponent(
@@ -142,6 +181,68 @@ export default function ModaPetPage({ onSelecionarProduto }) {
                 className="modapet-whats-link"
               >
                 Pedir pelo WhatsApp
+              </a>
+            </div>
+          </div>
+        )}
+
+        {/* Popup de Roupas a Pronta Entrega */}
+        {prontaPopup && (
+          <div
+            className="modapet-modal-overlay"
+            onClick={() => setProntaPopup(false)}
+            role="presentation"
+          >
+            <div
+              className="modapet-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="modapet-pronta-titulo"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="modapet-modal-fechar"
+                onClick={() => setProntaPopup(false)}
+                aria-label="Fechar popup"
+              >
+                &times;
+              </button>
+
+              <div className="modapet-modal-galeria">
+                {FOTOS_PRONTA_ENTREGA.map((img, i) => (
+                  <div className="modapet-modal-img-box" key={img}>
+                    <img
+                      src={img}
+                      alt={`Exemplo de roupa pet a pronta entrega - foto ${i + 1}`}
+                      className="modapet-modal-img"
+                    />
+                  </div>
+                ))}
+              </div>
+              <p className="modapet-modal-legenda">
+                * Imagens meramente ilustrativas.
+              </p>
+
+              <h2 id="modapet-pronta-titulo" className="modapet-modal-titulo">
+                Roupas a Pronta Entrega
+              </h2>
+
+              <p className="modapet-modal-descricao">
+                Temos opções de roupas do <strong>PP ao GG</strong> a pronta
+                entrega! Para saber as cores, tecidos e modelos disponíveis no
+                momento, clique no botão abaixo e chame no WhatsApp.
+              </p>
+
+              <a
+                href={`https://wa.me/5541999218178?text=${encodeURIComponent(
+                  'Olá! Gostaria de saber as cores, tecidos e modelos disponíveis de roupas pet a pronta entrega (PP ao GG).'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="modapet-whats-link"
+              >
+                Ver opções pelo WhatsApp
               </a>
             </div>
           </div>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Phone, Camera, Globe, Mail, MapPin, Eye } from 'lucide-react';
 import VisitorCounter from '../visitantes/page.jsx';
 import './Footer.css';
+import LocationModal from '../local/page.jsx';
 
 function Footer() {
   const numeroWhatsApp = "5541999218178";
@@ -39,9 +40,8 @@ function Footer() {
           <Mail size={22} />
           <span>artesfocinhos@gmail.com</span>
         </a>
-        <div className="footer-item">
-          <MapPin size={22} />
-          <span>Curitiba - Paraná</span>
+        <div className="footer-item">         
+          <LocationModal />
         </div>
       </div>
       <div className="footer-copyright">

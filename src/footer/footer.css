@@ -15,18 +15,20 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 20px 16px;
+  padding: 20px clamp(14px, 3.5vw, 32px) calc(16px + env(safe-area-inset-bottom, 0px));
   gap: 16px;
   width: 100%;
+  max-width: 100%;
   box-sizing: border-box;
+  overflow-x: clip;
 }
 
 .footer-links {
   display: flex;
-  justify-content: space-around;
-  align-items: center;
+  justify-content: center;
+  align-items: stretch;
   flex-wrap: wrap;
-  gap: 16px 24px;
+  gap: clamp(12px, 2.5vw, 24px) clamp(16px, 4vw, 40px);
   width: 100%;
   max-width: 1200px;
 }
@@ -36,46 +38,90 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 5px;
+  min-width: 96px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 8px;
   text-decoration: none;
-  font-size: 0.85rem;
+  text-align: center;
+  font-size: clamp(0.8rem, 1.1vw, 0.88rem);
   font-weight: 500;
-  transition: color 0.2s ease;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .footer-item svg {
   color: var(--mostarda-claro);
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
 }
 
-a.footer-item:hover {
+a.footer-item:hover,
+a.footer-item:focus-visible {
   color: var(--mostarda-claro);
+  background-color: rgba(255, 255, 255, 0.08);
+  outline: none;
 }
 
 .footer-bottom {
   display: flex;
   justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   width: 100%;
+  max-width: 1200px;
 }
 
 .visitor-badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 6px 16px;
-  
-  
-  
   color: #FFFFFF;
-  font-size: 0.85rem;
+  font-size: clamp(0.8rem, 1.1vw, 0.88rem);
+  text-align: center;
+  max-width: 100%;
 }
-
-
 
 .footer-copyright {
   width: 100%;
+  max-width: 1200px;
   text-align: center;
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.8);
-  padding-top: 8px;
-  border-top: 1px solid rgba(240, 196, 76, 0.2); /* linha bem sutil só separando o copyright; apague se quiser zero borda */
+  font-size: clamp(0.75rem, 1vw, 0.82rem);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.85);
+  padding-top: 10px;
+  border-top: 1px solid rgba(240, 196, 76, 0.2);
+  overflow-wrap: anywhere;
+}
+
+/* Tablets em retrato e celulares grandes (até 768px) */
+@media (max-width: 768px) {
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .footer-item {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* Celulares bem estreitos (até 360px) */
+@media (max-width: 360px) {
+  .footer-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

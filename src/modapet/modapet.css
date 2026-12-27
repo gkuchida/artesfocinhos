@@ -1,7 +1,13 @@
+.modapet-container,
+.modapet-container * {
+  box-sizing: border-box;
+}
+
 .modapet-container {
   width: 100%;
   background-color: #ffffff;
-  padding: 28px 36px 56px;
+  padding: clamp(18px, 3vw, 32px) clamp(14px, 3vw, 36px) clamp(40px, 6vw, 64px);
+  overflow-x: clip;
 }
 
 .modapet-content {
@@ -12,17 +18,73 @@
 
 .modapet-title {
   margin: 0 0 28px;
-  font-size: 1.85rem;
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
   font-weight: 700;
-  color: #111111;
+  color: #000080;
   text-align: center;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* Linha do título + badges nas extremidades opostas */
+.modapet-header-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 24px;
+}
+
+.modapet-header-row .modapet-title {
+  margin: 0 auto;
+  text-align: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.modapet-medidas-badge,
+.modapet-pronta-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid #daa520;
+  background-color: #fff8e1;
+  color: #7a5800;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(218, 165, 32, 0.2);
+  transition: transform 0.15s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.modapet-medidas-badge:hover,
+.modapet-pronta-badge:hover {
+  background-color: #daa520;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(218, 165, 32, 0.35);
+}
+
+.modapet-medidas-icon,
+.modapet-pronta-icon {
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
 }
 
 /* Grade de 4 colunas no desktop */
 .modapet-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px 28px;
+  gap: clamp(16px, 2.5vw, 32px) clamp(12px, 2.2vw, 28px);
   align-items: start;
   justify-items: center;
   width: 100%;
@@ -31,6 +93,7 @@
 .modapet-card {
   width: 100%;
   max-width: 260px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -46,35 +109,39 @@
 
 .modapet-card-title {
   margin: 0 0 10px;
-  font-size: 0.98rem;
+  font-size: clamp(0.88rem, 1.15vw, 0.98rem);
   font-weight: 700;
-  color: #111111;
+  color: #2B547E;
   min-height: 2.4em;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .modapet-img-box {
   width: 100%;
-  height: 190px;
+  aspect-ratio: 4 / 3;
+  height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 14px;
   overflow: hidden;
+  border-radius: 10px;
 }
 
 .modapet-img {
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   display: block;
 }
 
 .modapet-plus-btn {
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   border-radius: 999px;
   border: none;
   background-color: #2b6cb0;
@@ -102,7 +169,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
   z-index: 1000;
 }
 
@@ -110,13 +178,13 @@
   position: relative;
   width: 100%;
   max-width: 520px;
-  max-height: 92vh;
+  max-height: 92dvh;
   overflow-y: auto;
   background-color: #ffffff;
   border-radius: 16px;
-  padding: 18px 20px 22px;
+  padding: clamp(16px, 3vw, 22px) clamp(14px, 3vw, 20px) 22px;
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
-  text-align: justify;
+  text-align: left;
   animation: modapet-modal-entrar 0.18s ease-out;
 }
 
@@ -135,8 +203,8 @@
   position: absolute;
   top: 10px;
   right: 12px;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border: none;
   border-radius: 999px;
   background-color: #eef3ff;
@@ -162,7 +230,8 @@
 
 .modapet-modal-img-box {
   width: 100%;
-  height: 155px;
+  aspect-ratio: 4 / 3;
+  height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -170,32 +239,53 @@
   border-radius: 12px;
   padding: 8px;
   overflow: hidden;
-  box-sizing: border-box;
 }
 
 .modapet-modal-img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   display: block;
 }
 
+/* Modal específico de Como medir o pet: sem cortar a imagem */
+.modapet-modal:has(.modapet-medidas-img) {
+  max-width: 680px;
+}
+
+.modapet-modal:has(.modapet-medidas-img) .modapet-modal-img-box {
+  aspect-ratio: auto;
+  max-height: 75dvh;
+  overflow: auto;
+  padding: 12px;
+}
+
+.modapet-medidas-img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 75dvh;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
 .modapet-modal-titulo {
   margin: 0 0 8px;
-  font-size: 1.1rem;
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
   font-weight: 700;
   color: #111111;
   text-align: center;
+  padding-right: 36px;
 }
 
 .modapet-modal-descricao {
   margin: 0 0 16px;
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: 0.92rem;
+  line-height: 1.55;
   color: #333333;
-  text-align: justify;
+  text-align: left;
+  overflow-wrap: anywhere;
 }
 
 .descricao {
@@ -206,10 +296,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 0 auto 18px;
+  margin: 12px auto 18px;
   color: #333333;
   font-size: 0.9rem;
-  margin-top: 12px;
 }
 
 .modapet-modal-tecidos ul {
@@ -221,6 +310,7 @@
   gap: 6px 24px;
   text-align: left;
   width: fit-content;
+  max-width: 100%;
 }
 
 .modapet-modal-tecidos li {
@@ -233,45 +323,54 @@
   max-width: 360px;
 }
 
+.modapet-modal-legenda {
+  margin: -6px 0 12px;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #6b7280;
+  text-align: center;
+}
+
 .modapet-whats-link {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 44px;
   width: fit-content;
   min-width: 220px;
   max-width: 100%;
   margin: 22px auto 0;
   padding: 12px 24px;
-  border-radius: 999px; /* ou 10px, combinando com os cards */
-  background-color: #1f7a4c; /* verde mais sóbrio, menos "neon" */
+  border-radius: 999px;
+  background-color: #25D366;
   color: #ffffff;
   font-weight: 600;
   font-size: 0.95rem;
-  line-height: 1;
+  line-height: 1.2;
   text-decoration: none;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
   transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
 .modapet-whats-link:hover {
-  background-color: #17613c;
+  background-color: #20BA59;
   transform: translateY(-1px);
 }
 
 .modapet-voltar-topo {
   position: fixed;
-  right: 20px;
-  bottom: 24px;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   z-index: 40;
   width: 48px;
   height: 48px;
   border: none;
   border-radius: 50%;
-  background-color: #2b6cb0; 
+  background-color: #2b6cb0;
   color: #ffffff;
-  font-size: 2rem;
-  line-height: 2;
+  font-size: 1.35rem;
+  line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -290,109 +389,83 @@
   outline-offset: 2px;
 }
 
-/* Linha do título + badge de pronta entrega */
-.modapet-header-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px 16px;
-  margin-bottom: 24px;
-}
-
-.modapet-header-row .modapet-title {
-  margin-bottom: 0;
-}
-
-.modapet-pronta-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 2px solid #daa520;
-  background-color: #fff8e1;
-  color: #7a5800;
-  font-weight: 700;
-  font-size: 0.92rem;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(218, 165, 32, 0.2);
-  transition: transform 0.15s ease, background-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.modapet-pronta-badge:hover {
-  background-color: #daa520;
-  color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(218, 165, 32, 0.35);
-}
-
-.modapet-pronta-icon {
-  font-size: 1rem;
-  line-height: 1;
-}
-
-.modapet-modal-legenda {
-  margin: -6px 0 12px;
-  font-size: 0.8rem;
-  font-style: italic;
-  color: #6b7280;
-  text-align: center;
-}
-
-.modapet-header-row .modapet-title {
-  margin-bottom: 0;
-}
-
-.modapet-header-row .modapet-pronta-badge {
-  position: absolute;
-  right: 0;
-  top: 35%;
-  transform: translateY(-50%);
-}
-
-.modapet-header-row .modapet-pronta-badge:hover {
-  transform: translateY(calc(-50% - 1px));
-}
-
-@media (max-width: 600px) {
-  .modapet-voltar-topo {
-    right: 14px;
-    bottom: 16px;
-    width: 44px;
-    height: 44px;
-  }
-}
-
-/* Tablet */
-@media (max-width: 1024px) {
+/* Tablets em paisagem / laptops pequenos */
+@media (max-width: 1100px) {
   .modapet-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px 18px;
   }
 }
 
-/* Mobile */
-@media (max-width: 640px) {
-  .modapet-container {
-    padding: 20px 16px 40px;
+/* Tablets em retrato e celulares grandes */
+@media (max-width: 820px) {
+  .modapet-header-row {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .modapet-header-row .modapet-title {
+    order: -1;
+    flex: 1 1 100%;
+    margin-bottom: 4px;
   }
 
   .modapet-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 12px;
   }
 
-  .modapet-img-box {
-    height: 150px;
+  .modapet-card {
+    max-width: none;
+  }
+
+  .modapet-modal-overlay {
+    align-items: flex-start;
+    padding-top: max(14px, env(safe-area-inset-top));
+  }
+
+  .modapet-modal {
+    max-height: calc(100dvh - 28px);
+  }
+}
+
+/* Celulares padrão */
+@media (max-width: 520px) {
+  .modapet-medidas-badge,
+  .modapet-pronta-badge {
+    flex: 1 1 calc(50% - 6px);
+    font-size: 0.84rem;
+    padding: 8px 10px;
   }
 
   .modapet-modal-galeria {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .modapet-modal-img-box {
-    height: 140px;
+    aspect-ratio: 1 / 1;
+    max-height: 135px;
+    padding: 4px;
+  }
+
+  .modapet-modal-tecidos ul.is-two-cols {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+
+  .modapet-whats-link {
+    width: 100%;
+  }
+}
+
+/* Celulares muito estreitos */
+@media (max-width: 360px) {
+  .modapet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .modapet-modal-img-box {
+    aspect-ratio: 1 / 1;
+    max-height: 135px;
+    padding: 4px;
   }
 }
