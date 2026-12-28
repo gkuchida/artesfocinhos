@@ -1,7 +1,7 @@
 import React from 'react';
 import { Phone, Camera, Globe, Mail, MapPin, Eye } from 'lucide-react';
 import VisitorCounter from '../visitantes/page.jsx';
-import './Footer.css';
+import './footer.css';
 import LocationModal from '../local/page.jsx';
 
 function Footer() {
