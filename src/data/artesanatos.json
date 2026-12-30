@@ -8,8 +8,8 @@
     "Enchimento em espuma"
   ],
   "imagensPopup": [
-    "/public/images/almofada_caogato.PNG",
-    "/public/images/almofada_caes.png"
+    "/images/almofada_caogato.PNG",
+    "/images/almofada_caes.png"
   ]
   },
   {
@@ -19,8 +19,8 @@
   "tecidos": [
   ],
   "imagensPopup": [
-    "/public/images/quadro_dogs.png",
-    "/public/images/quadro_sFco.png"
+    "/images/quadro_dogs.png",
+    "/images/quadro_sFco.png"
   ]
   },
   {
@@ -31,7 +31,7 @@
     "Tricoline"
   ],
   "imagensPopup": [
-    "/public/images/Saquinho_FTE.PNG"
+    "/images/Saquinho_FTE.PNG"
   ]
   },
   {
@@ -43,8 +43,8 @@
       "Pano de algodão pé de galinha"
     ],
     "imagensPopup": [
-      "/public/images/Pano_Galinha.PNG",
-      "/public/images/Pano_Mistico.PNG"
+      "/images/Pano_Galinha.PNG",
+      "/images/Pano_Mistico.PNG"
     ]
   },
   {
@@ -55,7 +55,7 @@
       "Tricoline"
     ],
     "imagensPopup": [
-      "/public/images/PuxaSaco.PNG"
+      "/images/PuxaSaco.PNG"
     ]
   },
   {
@@ -66,7 +66,7 @@
       "Tricoline"
     ],
     "imagensPopup": [
-      "/public/images/PS_Abertura_Superior-removebg-preview.png"
+      "/images/PS_Abertura_Superior-removebg-preview.png"
     ]
   },
   {
@@ -77,7 +77,7 @@
       "Tricoline"
     ],
     "imagensPopup": [
-      "/public/images/Porta prendedor_Braço.png"
+      "/images/Porta prendedor_Braço.png"
     ]
   },
   {
@@ -88,7 +88,7 @@
       "Tricoline"
     ],
     "imagensPopup": [
-      "/public/images/Porta prendedor_FTE.png"
+      "/images/Porta prendedor_FTE.png"
     ]
   }
 ]

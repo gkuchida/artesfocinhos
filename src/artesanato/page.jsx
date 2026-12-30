@@ -9,7 +9,7 @@ const FOTOS_CARD = {
   'portaprendedorbraco': '/public/images/Porta prendedor_Braço.png',
   'portaprendedorpescoco': '/public/images/porta_pecoco.PNG',
   'embalagem': '/public/images/saquinho_IA.jpeg' ,
-  'almofada': '/public/images/almofadas.webp' ,
+  'almofada': '/public/images/almofadas.jpg' ,
   'quadro': '/public/images/quadros_sala.png'
 };
 

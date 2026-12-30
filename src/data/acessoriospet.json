@@ -7,8 +7,8 @@
       "Tricoline"
     ],
     "imagensPopup": [
-      "/public/images/Bandana Elástico Verde_Fte.PNG",
-      "/public/images/Bandana Elástico Verde_Costas.PNG"
+      "/images/Bandana Elástico Verde_Fte.PNG",
+      "/images/Bandana Elástico Verde_Costas.PNG"
     ]
   },
   {
@@ -19,9 +19,9 @@
       "Tricoline"
     ],
     "imagensPopup": [
-      "/public/images/bandana_abobora.PNG",
-      "/public/images/Colarinho_Festivo.jpeg",
-      "/public/images/bandana_fantasma.PNG"
+      "/images/bandana_abobora.PNG",
+      "/images/Colarinho_Festivo.jpeg",
+      "/images/bandana_fantasma.PNG"
     ]
   },
   {
@@ -35,8 +35,8 @@
       "Nylon emborrachado (Bagum)"
     ],
     "imagensPopup": [
-      "/public/images/CamaPet_Lateral.PNG",
-      "/public/images/CamaPet_Geral.PNG"
+      "/images/CamaPet_Lateral.PNG",
+      "/images/CamaPet_Geral.PNG"
     ]
   },
   {
@@ -51,8 +51,8 @@
       "Entre outros"
     ],
     "imagensPopup": [
-      "/public/images/capa_cama_cima.PNG",
-      "/public/images/Capa_cama_baixo.PNG"
+      "/images/capa_cama_cima.PNG",
+      "/images/Capa_cama_baixo.PNG"
     ]
   },
   {
@@ -64,7 +64,7 @@
       "Pelúcia / Sherpa"
     ],
     "imagensPopup": [
-      "/public/images/Gorro_P_Desenho.PNG"
+      "/images/Gorro_P_Desenho.PNG"
     ]
   },
   {
@@ -76,8 +76,8 @@
       "Fleece"
     ],
     "imagensPopup": [
-      "/public/images/Manta_Geral.PNG",
-      "/public/images/Manta-Detalhe.PNG"
+      "/images/Manta_Geral.PNG",
+      "/images/Manta-Detalhe.PNG"
     ]
   }
 ]
