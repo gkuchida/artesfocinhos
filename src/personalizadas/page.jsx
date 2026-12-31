@@ -284,7 +284,7 @@ export default function CamisetasProntasPage() {
                   rel="noopener noreferrer"
                   className="prontas-whatsapp-btn"
                 >
-                  Pedir este modelo no WhatsApp
+                  Pedir pelo WhatsApp
                 </a>
               </div>
             </div>

@@ -214,7 +214,7 @@
   margin: 22px auto 0;
   padding: 12px 24px;
   border-radius: 10px;
-  background-color: var(--ap-primary);
+  background-color: #25D366;
   color: #ffffff;
   font-weight: 600;
   font-size: 0.95rem;
@@ -224,7 +224,7 @@
 }
 
 .acessoriospet-modal .acessoriospet-whats-link:hover {
-  background-color: var(--ap-primary-dark);
+  background-color: #20BA59;
   transform: translateY(-1px);
 }
 

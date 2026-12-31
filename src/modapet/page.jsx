@@ -166,7 +166,7 @@ export default function ModaPetPage({ onSelecionarProduto }) {
 
               <div className="modapet-modal-img-box">
                 <img
-                  src="/public/images/medirpet.jpg"
+                  src="/images/como_medir.jpg"
                   alt="Como medir o pet"
                   className="modapet-modal-img modapet-medidas-img"
                 />
