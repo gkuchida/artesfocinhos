@@ -3,12 +3,12 @@ import './acessorios.css';
 import acessoriosPet from '../data/acessoriospet.json';
 
 const FOTOS_CARD = {
-  'bandana-pet': '/public/images/Bandana_Safari_IA.png', 
-  'bandanafestiva': '/public/images/Colarinho_Macho.jpeg',
-  'cama-pet-sob-encomenda': '/public/images/CamaPet_Site.jpeg',
-  'capacama': '/public/images/Capa_Cama.jpeg',
-  'festivo': '/public/images/Gorro_Site.jpeg',
-  'manta': '/public/images/Manta_Site.JPG'  
+  'bandana-pet': '/images/Bandana_Safari_IA.png', 
+  'bandanafestiva': '/images/Colarinho_Macho.jpeg',
+  'cama-pet-sob-encomenda': '/images/CamaPet_Site.jpeg',
+  'capacama': '/images/Capa_Cama.jpeg',
+  'festivo': '/images/Gorro_Site.jpeg',
+  'manta': '/images/Manta_Site.JPG'  
 };
 
 export default function AcessoriosPetPage({ onSelecionarProduto }) {

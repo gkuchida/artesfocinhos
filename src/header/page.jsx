@@ -55,6 +55,9 @@ export default function Header() {
         <NavLink to="/modapet" className={getNavLinkClass} onClick={fecharMenu}>
           Moda Pet
         </NavLink>
+        <NavLink to="/acessorios" className={getNavLinkClass} onClick={fecharMenu}>
+          Acessórios Pet
+        </NavLink>
         <NavLink to="/artesanatos" className={getNavLinkClass} onClick={fecharMenu}>
           Artesanato
         </NavLink>

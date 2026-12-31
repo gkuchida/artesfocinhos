@@ -3,14 +3,14 @@ import './artesanatos.css';
 import artesanatos from '../data/artesanatos.json';
 
 const FOTOS_CARD = {
-  'panoprato': '/public/images/Kit_Panos.PNG', 
-  'puxasacorolo': '/public/images/PuxaSaco.PNG',
-  'puxasacofrontal': '/public/images/PuxaSacoFrontal.png',
-  'portaprendedorbraco': '/public/images/Porta prendedor_Braço.png',
-  'portaprendedorpescoco': '/public/images/porta_pecoco.PNG',
-  'embalagem': '/public/images/saquinho_IA.jpeg' ,
-  'almofada': '/public/images/almofadas.jpg' ,
-  'quadro': '/public/images/quadros_sala.png'
+  'panoprato': '/images/Kit_Panos.PNG', 
+  'puxasacorolo': '/images/PuxaSaco.PNG',
+  'puxasacofrontal': '/images/PuxaSacoFrontal.png',
+  'portaprendedorbraco': '/images/Porta prendedor_Braço.png',
+  'portaprendedorpescoco': '/images/porta_pecoco.PNG',
+  'embalagem': '/images/saquinho_IA.jpeg' ,
+  'almofada': '/images/almofadas.jpg' ,
+  'quadro': '/images/quadros_sala.png'
 };
 
 export default function Artesanatos({ onSelecionarProduto }) {
